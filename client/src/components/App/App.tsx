@@ -4,6 +4,9 @@ import { Route, Routes } from "react-router-dom";
 import AppLayout from "../AppLayout/AppLayout";
 import Intro from "../../pages/Intro/Intro";
 import Chat from "../../pages/Chat/Chat";
+import Login from "../../pages/Login/Login";
+import Register from "../../pages/Register/Register";
+import { ProtectedRoute, PublicRoute } from "../ProtectedRoute/ProtectedRoute";
 
 function App() {
   return (
@@ -11,8 +14,14 @@ function App() {
       <Routes>
         <Route path="/" element={<Intro />}></Route>
         <Route element={<AppLayout />}>
-          <Route path="/knowledge" element={<KnowledgeBase />}></Route>
-          <Route path="/chat" element={<Chat />}></Route>
+          <Route element={<ProtectedRoute />}>
+            <Route path="/knowledge" element={<KnowledgeBase />}></Route>
+            <Route path="/chat" element={<Chat />}></Route>
+          </Route>
+        </Route>
+        <Route element={<PublicRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
         </Route>
       </Routes>
     </div>

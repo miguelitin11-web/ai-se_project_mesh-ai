@@ -2,9 +2,10 @@ import "./UploadArea.css";
 
 type Props = {
   onFileSelect: (file: File) => void;
+  isUploading: boolean;
 };
 
-export default function UploadArea({ onFileSelect }: Props) {
+export default function UploadArea({ onFileSelect, isUploading }: Props) {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) onFileSelect(file);
@@ -41,11 +42,14 @@ export default function UploadArea({ onFileSelect }: Props) {
           />
         </svg>
         <span>Drag and drop a PDF, or </span>
-        <span className="underline">Upload</span>
+        <span className="underline">
+          {isUploading ? "Uploading..." : "Upload"}
+        </span>
         <input
           type="file"
           accept=".pdf"
           className="upload-area__input"
+          disabled={isUploading}
           onChange={handleChange}
         />
       </label>

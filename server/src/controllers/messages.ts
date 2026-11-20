@@ -4,7 +4,7 @@ import Chunk from '../models/chunk.js';
 import Document from '../models/document.js';
 import Message from '../models/message.js';
 import { createEmbedding } from '../utils/embeddings.js';
-import { buildContext, getClient, LLM_MODEL } from '../utils/openai-client.js';
+import { buildContext, getClient, LLM_MODEL, stripThinking  } from '../utils/openai-client.js';
 import { rankBySimilarity } from '../utils/vector-search.js';
 
 export const createMessage = async (req: Request, res: Response): Promise<void> => {
@@ -48,7 +48,7 @@ export const createMessage = async (req: Request, res: Response): Promise<void> 
       { role: 'user', content: question },
     ],
   });
-  const answer = completion.choices[0]?.message?.content ?? 'No answer generated.';
+ const answer = stripThinking(completion.choices[0]?.message?.content ?? '') || 'No answer returned.';
 
   const userMessage = await Message.create({ chatId: chat._id, role: 'user', content: question });
   const assistantMessage = await Message.create({ chatId: chat._id, role: 'assistant', content: answer });

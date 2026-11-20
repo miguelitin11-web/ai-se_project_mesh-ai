@@ -210,12 +210,14 @@
   flex-wrap: wrap;
   width: 100%;
   max-width: 670px;
-  position: relative;
+  position: fixed;
+  bottom: 0;
   margin: 0 auto;
   margin-top: 47px;
   margin-bottom: 107px;
   opacity: 1;
   justify-content: center;
+  z-index: 100;
 }
 
 .chat__send {
@@ -274,6 +276,18 @@
   height: 156px;
   gap: 12px;
   opacity: 1;
+}
+
+.chat::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 340px;
+  background: linear-gradient(to bottom, transparent 0%, #fff 35%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 @media (max-width: 600px) {

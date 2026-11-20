@@ -6,6 +6,7 @@ import { createEmbedding } from '../utils/embeddings.js';
 import { rankBySimilarity } from '../utils/vector-search.js';
 import Document from '../models/document.js';
 import Chunk from '../models/chunk.js';
+import { stripThinking } from '../utils/openai-client.js';
 
 export const queryDocuments = async(req: Request, res: Response): Promise<void> => {
   const { question } = req.body;
@@ -41,7 +42,7 @@ const completion = await client.chat.completions.create({
     { role: 'user', content: question },
   ],
 });
-const answer = completion.choices[0]?.message?.content ?? 'No answer generated.';
+const answer = stripThinking(completion.choices[0]?.message?.content ?? '') || 'No answer returned.';
 
   res.status(200).json({
     success: true,

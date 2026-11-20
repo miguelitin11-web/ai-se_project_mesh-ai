@@ -4,11 +4,13 @@ import type { KnowledgeDoc } from "../../utils/api";
 import UploadArea from "../../components/UploadArea/UploadArea";
 import { getDocuments } from "../../utils/api";
 import xIcon from "../../assets/icons/Vector.svg";
+import { uploadDocument } from "../../utils/api";
 
 export default function KnowledgeBase() {
   const [documents, setDocuments] = useState<KnowledgeDoc[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
   useEffect(() => {
     const load = async () => {
       try {
@@ -22,15 +24,20 @@ export default function KnowledgeBase() {
     };
     load();
   }, []);
-  const handleFileSelect = (file: File) => {
-    const newDoc: KnowledgeDoc = {
-      _id: Date.now().toString(),
-      title: file.name,
-      fileName: file.name,
-      userId: "local",
-      createdAt: new Date().toISOString(),
-    };
-    setDocuments([newDoc, ...documents]);
+  const handleFileSelect = async (file: File) => {
+    setIsUploading(true);
+    try {
+      const res = await uploadDocument(file);
+
+      if (res.data) {
+        const newDoc = res.data;
+        setDocuments((prev) => [newDoc, ...prev]);
+      }
+    } catch {
+      setError("Failed to upload documents.");
+    } finally {
+      setIsUploading(false);
+    }
   };
   return (
     <div className="knowledge-base">
@@ -39,7 +46,7 @@ export default function KnowledgeBase() {
         <h2 className="knowledge-base__uploadareatitle">
           Upload documents (PDF)
         </h2>
-        <UploadArea onFileSelect={handleFileSelect} />
+        <UploadArea onFileSelect={handleFileSelect} isUploading={isUploading} />
         {isLoading && <p>Loading...</p>}
         {!isLoading && error && <p>{error}</p>}
         {!isLoading && !error && documents.length === 0 && (
@@ -58,9 +65,6 @@ export default function KnowledgeBase() {
             ))}
           </div>
         )}
-        <button type="button" className="knowledge-base__save">
-          Save
-        </button>
       </section>
     </div>
   );

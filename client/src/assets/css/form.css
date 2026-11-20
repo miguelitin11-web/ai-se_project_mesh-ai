@@ -1,0 +1,230 @@
+/* form styles */
+.register-login__header {
+  width: 440px;
+  height: 56px;
+  top: 88px;
+  left: 500px;
+  padding-top: spacing/32;
+  padding-right: 32px;
+  padding-bottom: spacing/48;
+  padding-left: 32px;
+  gap: 10px;
+  opacity: 1;
+  border-radius: 16px;
+}
+
+.registerlogin-header__logo {
+  width: 98.70370483398438px;
+  height: 26px;
+
+  opacity: 1;
+}
+
+.register-login__div {
+  width: 440px;
+  height: 624px;
+  margin-top: 88px;
+  margin-left: 500px;
+  padding-top: spacing/32px;
+  padding-right: 32px;
+  padding-bottom: spacing/48px;
+  padding-left: 32px;
+  gap: 10px;
+  opacity: 1;
+  border-radius: 16px;
+  align-items: center;
+  box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);
+}
+
+.register__name {
+  width: 380px;
+  height: 77px;
+  gap: 12px;
+
+  opacity: 1;
+}
+
+.register-login__email {
+  width: 380px;
+  height: 77px;
+  gap: 12px;
+
+  opacity: 1;
+}
+
+.register-login__password {
+  width: 380px;
+  height: 77px;
+  gap: 12px;
+
+  opacity: 1;
+}
+
+.register__name-input {
+  width: 380px;
+  height: 44px;
+  padding-top: 10px;
+  padding-right: 16px;
+  padding-bottom: 10px;
+  padding-left: 16px;
+  gap: 10px;
+
+  opacity: 1;
+  border-radius: 8px;
+  border-width: 1px;
+}
+
+.register-login__password-input {
+  width: 380px;
+  height: 44px;
+  padding-top: 10px;
+  padding-right: 16px;
+  padding-bottom: 10px;
+  padding-left: 16px;
+  gap: 10px;
+
+  opacity: 1;
+  border-radius: 8px;
+  border-width: 1px;
+}
+
+.register-login__email-input {
+  width: 380px;
+  height: 44px;
+  padding-top: 10px;
+  padding-right: 16px;
+  padding-bottom: 10px;
+  padding-left: 16px;
+  gap: 10px;
+
+  opacity: 1;
+  border-radius: 8px;
+  border-width: 1px;
+}
+
+.register-login__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 380px;
+  height: 44px;
+  gap: 12px;
+  opacity: 1;
+  font-family: Work Sans;
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 18px;
+
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+.registerlogin-nav__link {
+  width: 184px;
+  height: 44px;
+  padding-top: 10px;
+  padding-right: 16px;
+  padding-bottom: 10px;
+  padding-left: 16px;
+  gap: 10px;
+  text-align: center;
+  opacity: 1;
+  border-radius: 8px;
+  font-family: Work Sans;
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 18px;
+
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+.nav__link--pressed {
+  font-family: Work Sans;
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+
+.registerlogin-nav__link.nav__link--pressed {
+  font-family: Work Sans;
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 18px;
+  margin-right: 0;
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+.register-login__paragraph {
+  margin-bottom: 51px;
+}
+
+.register-login__button {
+  width: 167px;
+  height: 44px;
+  opacity: 1;
+  border-radius: 8px;
+  padding-top: 10px;
+  padding-right: 16px;
+  padding-bottom: 10px;
+  padding-left: 16px;
+  gap: 12px;
+  background: #1c1c1c;
+  color: azure;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  .register-login__div {
+    margin-left: 0;
+    max-width: 380px;
+    width: 90%;
+  }
+
+  .register-login__paragraph {
+    max-width: 380px;
+    width: 90%;
+  }
+
+  .register-login__nav {
+    max-width: 380px;
+    width: 90%;
+  }
+
+  .register-login__textheader {
+    max-width: 380px;
+    width: 90%;
+  }
+  .register__name {
+    max-width: 380px;
+    width: 100%;
+  }
+  .name__paragraph {
+    max-width: 370px;
+    width: 90%;
+  }
+  .register__name-input {
+    max-width: 370px;
+    width: 90%;
+  }
+
+  .register-login__email {
+    max-width: 380px;
+    width: 100%;
+  }
+
+  .register-login__email-input {
+    max-width: 370px;
+    width: 90%;
+  }
+
+  .register-login__password {
+    max-width: 370px;
+    width: 100%;
+  }
+
+  .register-login__password-input {
+    max-width: 370px;
+    width: 90%;
+  }
+}

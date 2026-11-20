@@ -11,6 +11,10 @@
   margin-bottom: 30px;
 }
 
+.header__dropdown-btn {
+  padding-left: 10px;
+}
+
 .header__nav {
   margin-left: auto;
 }
@@ -19,7 +23,8 @@
   color: black;
   background: transparent;
   gap: 20px;
-  margin-right: 20px;
+  margin-right: 16px;
+  padding-right: 10px;
   text-decoration: none;
 }
 

@@ -1,6 +1,9 @@
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/logo.png";
 import "./Header.css";
+import { useAuth } from "../../contexts/AuthContext";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 type Props = {
   onMenuOpen: () => void;
@@ -13,6 +16,14 @@ export default function Header({
   onMenuClose,
   isMobileMenuOpen,
 }: Props) {
+  const { isAuthenticated, currentUser, logout } = useAuth();
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
   function getNavLinkClass({ isActive }: { isActive: boolean }) {
     return isActive ? "nav__link nav__link--pressed" : "nav__link";
   }
@@ -31,16 +42,48 @@ export default function Header({
           isMobileMenuOpen ? "header__nav header__nav_mobile" : "header__nav"
         }
       >
-        <NavLink
-          to="/knowledge"
-          className={getNavLinkClass}
-          onClick={onMenuClose}
-        >
-          Knowledge Base
-        </NavLink>
-        <NavLink to="/chat" className={getNavLinkClass} onClick={onMenuClose}>
-          Chat
-        </NavLink>
+        {isAuthenticated && (
+          <>
+            <NavLink
+              to="/knowledge"
+              className={getNavLinkClass}
+              onClick={onMenuClose}
+            >
+              Knowledge Base
+            </NavLink>
+            <NavLink
+              to="/chat"
+              className={getNavLinkClass}
+              onClick={onMenuClose}
+            >
+              Chat
+            </NavLink>
+            <button
+              type="button"
+              className="header__dropdown-btn"
+              aria-haspopup="menu"
+              aria-expanded={isAccountMenuOpen}
+              onClick={() => setIsAccountMenuOpen(!isAccountMenuOpen)}
+            >
+              {currentUser?.name}'s Account
+            </button>
+            {isAccountMenuOpen && (
+              <ul className="header__menu" role="menu">
+                <li role="none">
+                  {
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleLogout()}
+                    >
+                      Log out{" "}
+                    </button>
+                  }
+                </li>
+              </ul>
+            )}
+          </>
+        )}
       </nav>
     </header>
   );

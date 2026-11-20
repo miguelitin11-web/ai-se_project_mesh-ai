@@ -1,7 +1,7 @@
 import "./Chat.css";
 import { getChats, createChat, getChat, sendMessage } from "../../utils/api";
 import type { Chat as ChatType, Message } from "../../utils/api";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import { useOutletContext } from "react-router-dom";
 import sendIcon from "../../assets/icons/vector.png";
@@ -67,6 +67,10 @@ export default function Chat() {
     setIsCreatingChat(false);
     setNewChatTitle("");
   }
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
   const handleSend = async () => {
     const text = input.trim();
     if (!text || !activeChatId || isSending) return;
@@ -86,7 +90,7 @@ export default function Chat() {
     try {
       const res = await sendMessage(activeChatId, text);
       if (res.data) {
-        setMessages((prev) => [...prev, res.data!]);
+        setMessages((prev) => [...prev, ...res.data!]);
       }
     } catch {
       const errorMessage: Message = {
@@ -101,6 +105,8 @@ export default function Chat() {
       setIsSending(false);
     }
   };
+
+  const messagesEndRef = useRef<HTMLLIElement>(null);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -216,6 +222,15 @@ export default function Chat() {
                 )}
               </li>
             ))}
+            {isSending && (
+              <li
+                className="chat__message chat__message_assistant chat__message_thinking"
+                style={{ color: "red", fontWeight: "bold" }}
+              >
+                Thinking…
+              </li>
+            )}
+            <li ref={messagesEndRef} />
           </ul>
         )}
         {activeChatId && !isLoadingMessages && messages.length === 0 && (
