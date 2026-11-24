@@ -3,14 +3,31 @@ import bcrypt from 'bcrypt';
 import User from "../models/user.js";
 import jwt from 'jsonwebtoken';
 
-export const getCurrentUser = (req: Request, res: Response): void => {
+export const getCurrentUser = async(req: Request, res: Response): Promise<void> => {
+  if (!req.user) {
+    res.status(401).json({ 
+      success: false,
+      data: null,
+      error: {message:"Unauthorized: Invalid token" }});
+return};
+
+const userRefreshed = await User.findById(req.user.userId)
+  if (!userRefreshed) {
+  res.status(401).json({
+    success: false,
+    data: null,
+    error: { message: "User not found" }
+  });
+return;
+}
+
   res.status(200).json({
     success: true,
     data: {
-      userId: "user_001",
-      email: "user@example.com",
-      name: "John Doe",
-      createdAt: "2026-01-01T00:00:00Z"
+      userId: userRefreshed._id,
+      email: userRefreshed.email,
+      name: userRefreshed.name
+      
     },
     error: null
   });

@@ -1,7 +1,7 @@
 import { useFormWithValidation } from "../../hooks/useFormWithValidation";
 import { NavLink } from "react-router-dom";
 import logo from "../../assets/logo.png";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { loginUser } from "../../utils/api";
 import { useAuth } from "../../contexts/AuthContext";
@@ -11,13 +11,19 @@ export default function Login() {
   const { values, errors, isValid, handleChange } = useFormWithValidation();
   const { login } = useAuth();
   const [loginError, setLoginError] = useState("");
+  const location = useLocation();
+  console.log(location.state);
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     try {
       const res = await loginUser(values.email, values.password);
       if (res.data) {
         login(res.data.user, res.data.token);
-        navigate("/knowledge");
+        console.log(
+          "navigating to:",
+          location.state ? location.state.from : "/knowledge",
+        );
+        navigate(location.state ? location.state.from : "/knowledge");
       }
     } catch (error) {
       setLoginError("Login failed");

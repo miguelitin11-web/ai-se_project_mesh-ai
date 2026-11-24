@@ -14,7 +14,10 @@ export default function Register() {
       await registerUser(values.name, values.email, values.password);
       navigate("/login");
     } catch (error) {
-      setRegisterError("Registration failed");
+      console.log(error);
+      setRegisterError(
+        error instanceof Error ? error.message : "Registration failed",
+      );
     }
   }
 
