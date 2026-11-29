@@ -4,6 +4,8 @@ import "./Header.css";
 import { useAuth } from "../../contexts/AuthContext";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import chevronDown from "../../assets/chevron-down@3x.png";
+import doorIcon from "../../assets/Icon.png";
 
 type Props = {
   onMenuOpen: () => void;
@@ -58,30 +60,41 @@ export default function Header({
             >
               Chat
             </NavLink>
-            <button
-              type="button"
-              className="header__dropdown-btn"
-              aria-haspopup="menu"
-              aria-expanded={isAccountMenuOpen}
-              onClick={() => setIsAccountMenuOpen(!isAccountMenuOpen)}
-            >
-              {currentUser?.name}'s Account
-            </button>
-            {isAccountMenuOpen && (
-              <ul className="header__menu" role="menu">
-                <li role="none">
-                  {
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={() => handleLogout()}
-                    >
-                      Log out{" "}
-                    </button>
-                  }
-                </li>
-              </ul>
-            )}
+            <div className="account__logout">
+              <button
+                type="button"
+                className="header__dropdown-btn"
+                aria-haspopup="menu"
+                aria-expanded={isAccountMenuOpen}
+                onClick={() => setIsAccountMenuOpen(!isAccountMenuOpen)}
+              >
+                {currentUser?.name}'s Account{" "}
+                {
+                  <img
+                    className={`login-out__icon ${isAccountMenuOpen ? "login-out__icon-rotated" : ""}`}
+                    src={chevronDown}
+                    alt="x icon for login-out"
+                  />
+                }
+              </button>
+
+              {isAccountMenuOpen && (
+                <ul className="header__menu" role="menu">
+                  <li role="none">
+                    {
+                      <button
+                        className="header__menu-logout"
+                        type="button"
+                        role="menuitem"
+                        onClick={() => handleLogout()}
+                      >
+                        Log out <img className="door__icon" src={doorIcon} />
+                      </button>
+                    }
+                  </li>
+                </ul>
+              )}
+            </div>
           </>
         )}
       </nav>

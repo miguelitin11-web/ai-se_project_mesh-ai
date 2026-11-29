@@ -89,6 +89,7 @@ export default function Chat() {
 
     try {
       const res = await sendMessage(activeChatId, text);
+      console.log(res.data);
       if (res.data) {
         setMessages((prev) => [...prev, ...res.data!]);
       }

@@ -6,7 +6,7 @@
   max-width: 80%;
   word-break: break-word;
   line-height: 1.5;
-
+  margin-bottom: 250px;
   padding: 24px 20px;
   overflow-y: auto;
 }
@@ -57,6 +57,7 @@
   word-break: break-word;
   line-height: 1.5;
 }
+
 .chat__no-messages {
   display: flex;
   flex-direction: column;

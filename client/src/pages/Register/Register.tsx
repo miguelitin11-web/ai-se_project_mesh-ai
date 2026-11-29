@@ -7,6 +7,7 @@ import { registerUser } from "../../utils/api";
 export default function Register() {
   const navigate = useNavigate();
   const { values, errors, isValid, handleChange } = useFormWithValidation();
+  console.log(errors);
   const [registerError, setRegisterError] = useState("");
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -54,7 +55,7 @@ export default function Register() {
             <div className="register__name">
               <p className="name__paragraph">Name</p>
               <input
-                className="register__name-input"
+                className={`register__name-input ${errors.name ? "register-login__input__error" : ""}`}
                 type="text"
                 name="name"
                 value={values.name || ""}
@@ -68,7 +69,7 @@ export default function Register() {
             <div className="register-login__email">
               <p className="email__paragraph">Email</p>
               <input
-                className="register-login__email-input"
+                className={`register-login__email-input ${errors.email ? "register-login__input__error" : ""}`}
                 type="email"
                 name="email"
                 value={values.email || ""}
@@ -80,7 +81,7 @@ export default function Register() {
             <div className="register-login__password">
               <p className="password__paragraph">Password</p>
               <input
-                className="register-login__password-input"
+                className={`register-login__password-input ${errors.email ? "register-login__input__error" : ""}`}
                 type="password"
                 name="password"
                 value={values.password || ""}

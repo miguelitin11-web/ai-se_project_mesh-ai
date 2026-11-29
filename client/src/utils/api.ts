@@ -1,5 +1,5 @@
 import type{ CurrentUser } from "../types";
-const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
 
 export type KnowledgeDoc = {
   _id: string;
@@ -105,6 +105,24 @@ export const uploadDocument = async (file: File): Promise<ApiResponse<KnowledgeD
 
   return res.json();
 };
+
+export const deleteDocument = async (id: string): Promise<ApiResponse<KnowledgeDoc>> => {
+  const token = localStorage.getItem("auth-token") ?? "";
+  const res = await fetch(`${BASE_URL}/documents/${id}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => null);
+    throw new Error(body?.error?.message || "Request failed");
+  }
+
+  return res.json();
+};
+
 export const getChats = async (): Promise<ApiResponse<Chat[]>> => {
   return request<Chat[]>(`${BASE_URL}/chats`);
   };

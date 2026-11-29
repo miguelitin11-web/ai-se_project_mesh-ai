@@ -4,13 +4,15 @@ import type { KnowledgeDoc } from "../../utils/api";
 import UploadArea from "../../components/UploadArea/UploadArea";
 import { getDocuments } from "../../utils/api";
 import xIcon from "../../assets/icons/Vector.svg";
-import { uploadDocument } from "../../utils/api";
+import { uploadDocument, deleteDocument } from "../../utils/api";
 
 export default function KnowledgeBase() {
   const [documents, setDocuments] = useState<KnowledgeDoc[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+
   useEffect(() => {
     const load = async () => {
       try {
@@ -39,6 +41,18 @@ export default function KnowledgeBase() {
       setIsUploading(false);
     }
   };
+
+  const handleDeleteDocument = async (id: string) => {
+    setIsDeleting(true);
+    try {
+      await deleteDocument(id);
+      setDocuments((prev) => prev.filter((doc) => doc._id !== id));
+    } catch {
+      setError("Failed to delete document.");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
   return (
     <div className="knowledge-base">
       <h1 className="knowledge-base__title">Manage Your Knowledge Base</h1>
@@ -58,7 +72,11 @@ export default function KnowledgeBase() {
             {documents.map((doc) => (
               <div className="knowledge-base__doc" key={doc._id}>
                 {doc.title}
-                <button aria-label="Delete document">
+                <button
+                  aria-label="Delete document"
+                  onClick={() => handleDeleteDocument(doc._id)}
+                  disabled={isDeleting}
+                >
                   {<img src={xIcon} alt="x icon for deleting" />}
                 </button>
               </div>
