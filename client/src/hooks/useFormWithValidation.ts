@@ -9,6 +9,8 @@ export function useFormWithValidation() {
   const [isValid, setIsValid] = useState(false);
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    
+  
     const { name, value, validationMessage, form } = event.target;
     setValues((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: validationMessage }));
