@@ -77,13 +77,21 @@ export const getDocumentById = (req: Request, res: Response): void => {
   });
 };
 
-export const deleteDocument = (req: Request, res: Response): void => {
+export const deleteDocument = async (req: Request, res: Response): Promise<void> => {
   const documentId = req.params.id;
-
-  res.status(204).json({
-    success: true,
-    data: {id: documentId},
-    error: null
+const deletedDocument= await Document.findByIdAndDelete(documentId)
+if (!deletedDocument) {
+  res.status(404).json({
+    success: false,
+    data: null,
+    error: { message: 'Document not found' },
   });
-};
-
+  return;
+}
+await Chunk.deleteMany({ documentId: deletedDocument._id });
+  res.status(200).json({
+    success: true,
+   data: documentId,
+   error: null,
+});
+}

@@ -63,7 +63,7 @@ export default function Login() {
           <div className="register-login__email">
             <p className="email__paragraph">Email</p>
             <input
-              className="register-login__email-input"
+              className={`register-login__email-input ${errors.email ? "register-login__input__error" : ""}`}
               type="email"
               name="email"
               value={values.email || ""}
@@ -75,7 +75,7 @@ export default function Login() {
           <div className="register-login__password">
             <p className="password__paragraph">Password</p>
             <input
-              className="register-login__password-input"
+              className={`register-login__password-input ${errors.password ? "register-login__input__error" : ""}`}
               type="password"
               name="password"
               value={values.password || ""}

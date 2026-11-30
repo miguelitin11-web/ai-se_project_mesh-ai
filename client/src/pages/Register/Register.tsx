@@ -81,7 +81,7 @@ export default function Register() {
             <div className="register-login__password">
               <p className="password__paragraph">Password</p>
               <input
-                className={`register-login__password-input ${errors.email ? "register-login__input__error" : ""}`}
+                className={`register-login__password-input ${errors.password ? "register-login__input__error" : ""}`}
                 type="password"
                 name="password"
                 value={values.password || ""}

@@ -83,7 +83,6 @@ export default function Chat() {
       createdAt: new Date().toISOString(),
     };
 
-    setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setIsSending(true);
 
