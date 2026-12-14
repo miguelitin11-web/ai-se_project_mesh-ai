@@ -6,5 +6,9 @@
   },
   "devDependencies": {
     "concurrently": "^10.0.3"
+  },
+  "dependencies": {
+    "express-rate-limit": "^8.7.6",
+    "winston": "^3.19.0"
   }
 }

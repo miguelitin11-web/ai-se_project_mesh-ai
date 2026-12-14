@@ -5,17 +5,29 @@ import Chunk from '../models/chunk.js';
 import { chunkText } from '../utils/chunk.js';
 import { createEmbedding } from '../utils/embeddings.js';
 import { PDFParse } from 'pdf-parse';
-
+import { getCacheValue, setCacheValue, deleteCacheValue } from '../utils/cache.js';
 
 export const getDocuments = async (req: Request, res: Response): Promise<void> => {
+  const cacheKey = `documents-list:${req.user!.userId}`;
+  const cached =  getCacheValue(cacheKey);
+
+  // If present, send a response with the cached value and return
+  if (cached) {
+    res.status(200).json(cached);
+    return;
+  }
+
+  // If nothing was cached, make the request as usual
   const documents = await Document.find({ userId: req.user!.userId });
 
-  res.status(200).json({
-    success: true,
-    data: documents,
-    error: null,
-  });
+  // Set the cache
+  const responseData = { success: true, data: documents, error: null};
+  setCacheValue(cacheKey, responseData, 30 * 1000);
+
+  res.status(200).json(responseData);
+  return;
 };
+
 
 export const uploadDocument = async (req: Request, res: Response) => {
  if (!req.file) {
@@ -24,6 +36,7 @@ export const uploadDocument = async (req: Request, res: Response) => {
      data: null,
      error: { message: 'File is required' },
    });
+   
    return;
  }
 
@@ -43,6 +56,9 @@ const pdfData = await parser.getText();
    userId: req.user!.userId,
  });
 
+ const cacheKey = `documents-list:${req.user!.userId}`;
+
+deleteCacheValue(cacheKey);
 
  await Promise.all(
    chunks.map(async (chunkContent) => {
@@ -88,6 +104,9 @@ if (!deletedDocument) {
   });
   return;
 }
+ const cacheKey = `documents-list:${req.user!.userId}`;
+
+deleteCacheValue(cacheKey);
 await Chunk.deleteMany({ documentId: deletedDocument._id });
   res.status(200).json({
     success: true,

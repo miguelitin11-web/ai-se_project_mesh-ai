@@ -4,7 +4,7 @@ import type { Chat as ChatType, Message } from "../../utils/api";
 import { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import { useOutletContext } from "react-router-dom";
-import sendIcon from "../../assets/icons/vector.png";
+import sendIcon from "../../assets/icons/Vector.png";
 
 type MobileContext = {
   isMobileMenuOpen: boolean;
@@ -74,14 +74,6 @@ export default function Chat() {
   const handleSend = async () => {
     const text = input.trim();
     if (!text || !activeChatId || isSending) return;
-
-    const userMessage: Message = {
-      _id: Date.now().toString(),
-      chatId: activeChatId,
-      role: "user",
-      content: text,
-      createdAt: new Date().toISOString(),
-    };
 
     setInput("");
     setIsSending(true);
