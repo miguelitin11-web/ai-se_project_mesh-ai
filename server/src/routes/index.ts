@@ -1,4 +1,4 @@
-import type { Request, Response } from 'express';
+
 import { Router } from 'express';
 import { authRouter} from './auth.js';
 import { chatsRouter } from './chats.js';

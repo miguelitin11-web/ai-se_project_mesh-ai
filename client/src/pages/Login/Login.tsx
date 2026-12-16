@@ -26,7 +26,7 @@ export default function Login() {
         );
         navigate(location.state ? location.state.from : "/knowledge");
       }
-    } catch (error) {
+    } catch {
       setLoginError("Login failed");
     }
   }

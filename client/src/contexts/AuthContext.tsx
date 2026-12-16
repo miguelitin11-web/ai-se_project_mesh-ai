@@ -2,24 +2,6 @@ import { useContext } from "react";
 import { useState, useEffect } from "react";
 import { createContext } from "react";
 
-[
-  {
-    resource:
-      "/Users/mlsl/Desktop/Computer Code/projects of Tripleten/ai-se_recipe-browser-auth/client/src/contexts/AuthContext.tsx",
-    owner: "typescript",
-    code: "2724",
-    severity: 8,
-    message:
-      "'\"../types\"' has no exported member named 'CurrentUser'. Did you mean 'currentUser'?",
-    source: "ts",
-    startLineNumber: 4,
-    startColumn: 10,
-    endLineNumber: 4,
-    endColumn: 21,
-    modelVersionId: 69,
-    origin: "extHost1",
-  },
-];
 import type { CurrentUser } from "../types";
 import { getCurrentUser } from "../utils/api";
 
