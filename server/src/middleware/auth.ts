@@ -12,7 +12,7 @@ const token = authHeader.split(" ")[1] as string;
 const decoded = jwt.verify(token, process.env.JWT_SECRET as string);
 req.user = decoded as { userId: string };
 next();
-  } catch (_err) {
+  } catch {
     res.status(401).json({ 
       success: false,
       data: null,
