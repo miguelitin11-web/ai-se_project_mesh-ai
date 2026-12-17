@@ -95,7 +95,10 @@ export const getDocumentById = (req: Request, res: Response): void => {
 
 export const deleteDocument = async (req: Request, res: Response): Promise<void> => {
   const documentId = req.params.id;
-const deletedDocument= await Document.findByIdAndDelete(documentId)
+const deletedDocument = await Document.findOneAndDelete({
+  _id: documentId,
+  userId: req.user!.userId,
+});
 if (!deletedDocument) {
   res.status(404).json({
     success: false,
